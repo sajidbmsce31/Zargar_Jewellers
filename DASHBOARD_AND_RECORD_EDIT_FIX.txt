@@ -1,0 +1,8 @@
+ZARGAR JEWELLERS - DASHBOARD AND RECORD EDIT FIX
+
+1) Today's Sales is calculated from Sales.SaleDate for the current India (IST) calendar day. This avoids a UTC server timezone mismatch after cloud deployment. Existing sales with an incorrect/default date must be edited and saved with the correct sale date to be included.
+2) Customer records have Edit and Delete actions. A customer with purchase/sale history cannot be deleted, to protect linked records.
+3) Purchase and Sale invoices have Edit and Delete actions. Edit loads customer, date, metal, items, discount and tax. Existing payment totals are preserved; the API rejects a changed invoice total below the amount already paid. Delete removes the invoice and related child records per EF relationship configuration; confirm before deletion.
+4) Existing APIs: GET/PUT/DELETE /api/customers/{id}, GET/PUT/DELETE /api/purchases/{id}, GET/PUT/DELETE /api/sales/{id}.
+
+Restart backend and frontend after replacing the project files. Back up LocalDB before using Delete.

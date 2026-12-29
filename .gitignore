@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.vs/
+*.user
+*.suo
+frontend/.env.local
+frontend/.env.*.local
+.env
+frontend/.env

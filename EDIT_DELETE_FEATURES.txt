@@ -1,0 +1,19 @@
+ZARGAR JEWELLERS - EDIT / DELETE
+
+Features added:
+- Customers: edit details; delete only when no purchase or sale history exists.
+- Customer Purchase: edit invoice header and line items; delete invoice with its associated items and payment history.
+- Customer Sell: edit invoice header and line items; delete invoice with its associated items and payment history.
+- Existing payment totals are preserved when editing an invoice. The API rejects an edit if the revised total would be lower than amounts already received.
+
+API endpoints added:
+PUT /api/purchases/{id}
+DELETE /api/purchases/{id}
+PUT /api/sales/{id}
+DELETE /api/sales/{id}
+Customer PUT/DELETE endpoints were already present and are now exposed in the UI.
+
+Important: Deleting an invoice also deletes its payment history. The UI asks for confirmation before deletion. Back up the LocalDB database before deleting real records.
+
+Run backend: cd backend && dotnet run
+Run frontend: cd frontend && npm run dev

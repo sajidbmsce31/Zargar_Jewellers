@@ -1,0 +1,56 @@
+@page { size: A4 portrait; margin: 8mm; }
+* { box-sizing: border-box; }
+.invoice-screen { min-height:100vh; padding:22px; background:#ece9e2; color:#171717; font-family:Arial,Helvetica,sans-serif; }
+.invoice-toolbar { max-width:190mm; margin:0 auto 14px; display:flex; justify-content:space-between; align-items:center; color:#514838; font-size:13px; }
+.invoice-toolbar>div { display:flex; gap:8px; }
+.invoice-btn { border:1px solid #a98745; border-radius:5px; padding:9px 15px; font-weight:700; cursor:pointer; }
+.invoice-btn-light { background:#fff; color:#302719; } .invoice-btn-gold { background:#b58a3a; color:#fff; }
+.jewellery-invoice { width:194mm; min-height:277mm; margin:0 auto; padding:7mm 7mm 6mm; background:#fff; border:1px solid #c5a96d; outline:1px solid #e2d4b5; outline-offset:-3px; box-shadow:0 6px 28px rgba(0,0,0,.12); color:#111; font-size:8px; position:relative; }
+.reference-brand { min-height:29mm; display:grid; grid-template-columns:36mm 1fr; align-items:center; border-bottom:2px solid #777; padding:0 2mm 3mm; gap:3mm; }
+.reference-logo { height:25mm; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.reference-logo img { display:block; width:34mm; height:24mm; max-width:100%; object-fit:contain; object-position:center; }
+.reference-shop { text-align:center; padding:0 8mm 0 0; }
+.reference-shop h2 { margin:0 0 3mm; color:#8a6a2c; font: bold 15px Georgia,'Times New Roman',serif; letter-spacing:.25px; }
+.reference-shop p { margin:1.2mm 0; font-size:7px; color:#111; }
+.reference-invoice-title { margin:0; padding:2.4mm 0; border-bottom:2px solid #777; text-align:center; font-size:15px; letter-spacing:.8px; font-weight:800; color:#111; }
+.reference-meta { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #777; margin-bottom:3mm; }
+.reference-meta>div { padding:3mm 2mm; min-height:20mm; } .reference-meta>div+div { border-left:1px solid #888; }
+.reference-meta p { display:grid; grid-template-columns:29mm minmax(0,1fr); gap:2mm; margin:1.1mm 0; font-size:7px; line-height:1.35; color:#111; }
+.reference-meta b { font-weight:700; } .reference-meta span { overflow-wrap:anywhere; }
+.reference-items { width:100%; border-collapse:collapse; table-layout:fixed; font-size:6.1px; color:#111; }
+.reference-items th,.reference-items td { border:1px solid #888; padding:1.15mm .45mm; vertical-align:middle; overflow:hidden; }
+.reference-items th { background:#e8e8e8 !important; color:#111 !important; text-align:center; font-weight:700; line-height:1.15; white-space:normal; font-size:6px; }
+.reference-items td { color:#111 !important; background:#fff !important; text-align:right; height:6.2mm; white-space:nowrap; font-weight:500; font-size:6.1px; }
+.reference-items td.center { text-align:center; }
+.reference-items .reference-item-name { color:#111 !important; text-align:left; white-space:normal; overflow-wrap:anywhere; }
+.reference-items .reference-amount { color:#111 !important; font-weight:700; }
+.reference-items .reference-empty-row td { color:#111 !important; height:7mm; }
+.reference-items tfoot td { background:#eee !important; color:#111 !important; font-weight:700; height:7mm; }
+.reference-items tfoot td:first-child { text-align:left; }
+.reference-items th, .reference-items td, .reference-items th *, .reference-items td * { color:#111 !important; opacity:1 !important; text-shadow:none !important; }
+.reference-summary { display:grid; grid-template-columns:1fr 76mm; gap:5mm; margin-top:3mm; min-height:37mm; }
+.reference-terms h3 { margin:0 0 1.5mm; font-size:7px; letter-spacing:.3px; }
+.reference-terms ol { margin:0; padding-left:4mm; font-size:6.3px; line-height:1.65; }
+.reference-totals { border:1px solid #999; padding:2mm; align-self:start; }
+.reference-totals p { display:flex; justify-content:space-between; gap:4mm; margin:0; padding:1.6mm 1mm; font-size:7px; }
+.reference-totals p b { white-space:nowrap; }
+.reference-totals .reference-net { border:1px solid #888; background:#eee; padding:2.5mm 1.5mm; margin:1mm 0; font-weight:800; }
+.reference-totals .reference-balance { color:#8a682b; font-weight:700; }
+.reference-words { border:1px solid #999; margin-top:2mm; padding:2.3mm; font-size:7px; min-height:8mm; }
+.reference-notes { margin-top:2mm; font-size:7px; }
+.reference-certification { text-align:center; margin:4mm 0 0; font-size:7px; }
+.reference-authorized { text-align:right; margin:11mm 8mm 8mm 0; font-size:7px; font-weight:700; }
+.reference-signatures { display:grid; grid-template-columns:1fr 1fr; gap:18mm; padding:0 7mm; }
+.reference-signatures>div { display:flex; flex-direction:column; align-items:center; gap:1.5mm; font-size:7px; }
+.reference-signatures span { width:75%; border-top:1px solid #777; height:1mm; }
+.reference-footer { border-top:1px solid #888; margin-top:3mm; padding-top:2mm; display:flex; justify-content:center; gap:4mm; font-size:6.5px; color:#555; }
+.reference-footer span { border-left:1px solid #aaa; padding-left:4mm; }
+@media(max-width:760px) { .invoice-screen { padding:8px; overflow-x:auto; } .jewellery-invoice { margin:0 auto; } .invoice-toolbar { min-width:194mm; } }
+@media print {
+  html,body,#root { margin:0!important; padding:0!important; background:#fff!important; }
+  .invoice-screen { min-height:0; padding:0; margin:0; background:#fff; }
+  .no-print { display:none!important; }
+  .jewellery-invoice { width:194mm; min-height:277mm; margin:0 auto; padding:7mm 7mm 6mm; box-shadow:none; page-break-after:avoid; break-after:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .reference-items thead { display:table-header-group; }
+  .reference-items tr,.reference-summary,.reference-signatures,.reference-terms { break-inside:avoid; page-break-inside:avoid; }
+}

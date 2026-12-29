@@ -1,0 +1,11 @@
+ZARGAR JEWELLERS - MULTIPLE ITEMS PER INVOICE
+
+Both Customer Purchase and Customer Sell now support multiple line items in one invoice.
+Choose one customer, add as many jewellery items as needed with the + Add another item button, then save once.
+The backend request contains the complete Items array, and the invoice detail endpoint returns all saved items for one printable invoice.
+
+No database schema change is required: Purchase and Sale already store a collection of item rows under one invoice.
+The original high-resolution logo supplied by the user is included at frontend/src/assets/zargar-logo.png.
+
+Run backend: cd backend; dotnet run
+Run frontend in a second terminal: cd frontend; npm run dev
